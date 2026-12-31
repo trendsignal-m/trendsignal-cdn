@@ -50,9 +50,9 @@ const badge=x=>{if(x.end){const d=left(x.end),[,m,dd]=x.end.split('-').map(Numbe
 const now=new Date();
 const R=D.recent.filter(x=>new Date(x.at)<=now).sort((a,b)=>new Date(b.at)-new Date(a.at));   // 2026-12-29 게시 시각 최신순
 const CUR=((R.find(x=>x.ids.length))||{ids:[]}).ids;
-// 2026-12-31 앱 소개 편 : 게시 뒤 14일 동안 페이지 맨 위에 큰 '앱 받기' 버튼 (프로필 링크를 누르면 바로 보이게)
-const AP=R.find(x=>x.href&&(now-new Date(x.at))<14*864e5);
-if(AP)document.body.insertAdjacentHTML('afterbegin','<div style="background:#faf7ef;padding:18px 16px 16px;border-bottom:1px solid #e6dfcc;text-align:center"><div style="font-size:15px;font-weight:800;color:#333">가계부 앱 \u300c마이 CIO\u300d</div><a href="'+esc(AP.href)+'" style="display:block;margin:10px auto 6px;max-width:340px;padding:16px 12px;background:#1f7a4d;color:#fff;text-decoration:none;font-weight:900;font-size:21px;border-radius:14px;box-shadow:0 4px 12px rgba(31,122,77,.3)">📲 앱 받기 (구글 플레이)</a><div style="font-size:12px;color:#777">제가 만든 앱이에요(광고) · 지금은 모든 기능 무료 · 안드로이드</div></div>');
+// 2026-12-31 페이지 맨 위 큰 '앱 받기' 버튼 (고정)
+const AP={href:'https://goldmoon-apps.github.io/mycio/get/'};   // 2026-12-31 회장님 '위쪽 앱 받기는 고정' (기간 조건 없앰)
+if(AP)document.body.insertAdjacentHTML('afterbegin','<div style="background:#faf7ef;padding:18px 16px 16px;border-bottom:1px solid #e6dfcc;text-align:center"><div style="font-size:15px;font-weight:800;color:#333">가계부 앱 \u300c마이 CIO\u300d</div><a href="'+esc(AP.href)+'" style="display:block;margin:10px auto 6px;max-width:340px;padding:16px 12px;background:#1f7a4d;color:#fff;text-decoration:none;font-weight:900;font-size:21px;border-radius:14px;box-shadow:0 4px 12px rgba(31,122,77,.3)">📲 앱 받기 (구글 플레이)</a><div style="font-size:12px;color:#777">제가 만든 가계부 앱이에요(광고) · 안드로이드</div></div>');
 let sel=null;
 const md=s=>{const [,m,d]=s.split('-').map(Number);return m+'/'+d;};
 const card=(x,mark)=>'<div class="card'+(mark&&CUR.includes(x.id)?' hl':'')+'" id="'+esc(x.id)+'"><div class="t">'+esc(x.icon)+' '+esc(x.name)+' '+badge(x)+(x.region?'<span class="rg">📍'+esc(x.region)+'</span>':'')+(x.new?'<span class="nw">NEW</span>':'')+(mark&&CUR.includes(x.id)?'<span class="new">최신 게시물</span>':'')+'</div>'+
